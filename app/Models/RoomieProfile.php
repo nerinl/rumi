@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class RoomieProfile extends Model
 {
@@ -136,6 +137,14 @@ class RoomieProfile extends Model
     public function receivedInterests(): HasMany
     {
         return $this->hasMany(Interest::class, 'to_profile_id');
+    }
+
+    /**
+     * First word of the user's name. The full name never leaves the server.
+     */
+    public function firstName(): string
+    {
+        return Str::before(trim($this->user->name), ' ');
     }
 
     public function hasRoom(): bool
