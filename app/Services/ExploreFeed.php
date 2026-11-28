@@ -16,7 +16,25 @@ use Illuminate\Support\Collection;
  */
 class ExploreFeed
 {
+    /**
+     * Relations the hard filters, the score and the resources read.
+     */
+    public const RELATIONS = ['user', 'roomNeighborhood', 'preferredNeighborhoods'];
+
     public function __construct(private readonly CompatibilityService $compatibility) {}
+
+    /**
+     * Whether the viewer may open, mark interest in or report the other profile.
+     * Own, inactive and incompatible (hard filters) profiles are out of reach,
+     * so nobody can act by URL on someone who would never appear in the feed.
+     */
+    public function canReach(RoomieProfile $viewer, RoomieProfile $other): bool
+    {
+        $viewer->loadMissing(self::RELATIONS);
+        $other->loadMissing(self::RELATIONS);
+
+        return $this->compatibility->passesHardFilters($viewer, $other);
+    }
 
     /**
      * Visible profiles for the viewer, ordered by score (highest first, ties by id).
@@ -25,10 +43,10 @@ class ExploreFeed
      */
     public function for(RoomieProfile $viewer): Collection
     {
-        $viewer->loadMissing(['user', 'roomNeighborhood', 'preferredNeighborhoods']);
+        $viewer->loadMissing(self::RELATIONS);
 
         return RoomieProfile::query()
-            ->with(['user', 'roomNeighborhood', 'preferredNeighborhoods'])
+            ->with(self::RELATIONS)
             ->where('is_active', true)
             ->whereKeyNot($viewer->getKey())
             ->whereNotIn('id', Interest::query()->select('to_profile_id')->where('from_profile_id', $viewer->getKey()))

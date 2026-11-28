@@ -156,3 +156,32 @@
         @apply bg-background text-foreground;
     }
 }
+
+/*
+ * The only animated moment of the app: the new match dialog appears scaling
+ * from 0.96 to 1 with opacity in 200 ms (docs/05-PANTALLAS-UI.md, "Movimiento").
+ * Unlayered on purpose, so it wins over the dialog's tailwindcss-animate utilities.
+ * Uses the individual "scale" property so it does not replace the centering translate.
+ */
+@keyframes match-dialog-in {
+    from {
+        opacity: 0;
+        scale: 0.96;
+    }
+
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+.match-dialog[data-state='open'] {
+    animation: match-dialog-in 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .match-dialog[data-state],
+    [data-state]:has(+ .match-dialog) {
+        animation: none;
+    }
+}

@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\ExploreController;
+use App\Http\Controllers\InterestController;
+use App\Http\Controllers\MatchController;
 use App\Http\Controllers\ProfileViewController;
+use App\Http\Controllers\ReportController;
 use App\Http\Controllers\RoomieProfileController;
 use App\Http\Middleware\EnsureRoomieProfile;
 use Illuminate\Support\Facades\Route;
@@ -20,11 +23,9 @@ Route::middleware(['auth'])->group(function () {
     Route::middleware(EnsureRoomieProfile::class)->group(function () {
         Route::get('explorar', [ExploreController::class, 'index'])->name('explore');
         Route::get('perfiles/{roomieProfile}', [ProfileViewController::class, 'show'])->name('profiles.show');
-
-        // TODO(post-hackaton): reemplazar por MatchController@index (fase 6).
-        Route::get('matches', function () {
-            return Inertia::render('placeholder', ['title' => 'Matches']);
-        })->name('matches.index');
+        Route::post('perfiles/{roomieProfile}/interes', [InterestController::class, 'store'])->name('profiles.interest');
+        Route::post('perfiles/{roomieProfile}/reportar', [ReportController::class, 'store'])->name('profiles.report');
+        Route::get('matches', [MatchController::class, 'index'])->name('matches.index');
         Route::get('mi-perfil', [RoomieProfileController::class, 'edit'])->name('roomie-profile.edit');
         Route::put('mi-perfil', [RoomieProfileController::class, 'update'])->name('roomie-profile.update');
     });

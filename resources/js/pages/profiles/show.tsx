@@ -2,14 +2,16 @@ import CompatibilityBadge from '@/components/compatibility-badge';
 import CriterionRow from '@/components/criterion-row';
 import InitialsAvatar from '@/components/initials-avatar';
 import { situationText } from '@/components/profile-card';
+import ReportProfileDialog from '@/components/report-profile-dialog';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
 import { cn } from '@/lib/utils';
-import { type CriterionKind, type ProfileDetail } from '@/types/roomie';
-import { Head, Link } from '@inertiajs/react';
+import { type CriterionKind, type Option, type ProfileDetail } from '@/types/roomie';
+import { Head, Link, useForm } from '@inertiajs/react';
 
 interface ProfileShowProps {
     profile: ProfileDetail;
+    report_reasons: Option[];
 }
 
 // TODO(post-hackaton): fase 7 mapea primary a huasteca y destructive a xoconostle.
@@ -39,8 +41,13 @@ function DetailRow({ label, children }: { label: string; children: React.ReactNo
     );
 }
 
-export default function ProfileShow({ profile }: ProfileShowProps) {
+export default function ProfileShow({ profile, report_reasons }: ProfileShowProps) {
     const name = profile.first_name;
+    const interest = useForm({});
+
+    const markInterest = () => {
+        interest.post(route('profiles.interest', profile.id));
+    };
 
     return (
         <AppLayout>
@@ -141,16 +148,12 @@ export default function ProfileShow({ profile }: ProfileShowProps) {
                     </ul>
                 </Section>
 
-                {/* TODO(post-hackaton): la fase 6 abre el diálogo de reporte. */}
-                <Button type="button" variant="link" className="text-destructive h-11 px-0">
-                    Reportar perfil
-                </Button>
+                <ReportProfileDialog profileId={profile.id} name={name} reasons={report_reasons} />
             </div>
 
             <div className="bg-background fixed inset-x-0 bottom-0 z-10 border-t p-4 md:static md:border-t-0 md:p-0">
                 <div className="mx-auto w-full max-w-[640px] md:mx-0 md:px-4 md:pb-10">
-                    {/* TODO(post-hackaton): la fase 6 conecta "Me interesa" con InterestController. */}
-                    <Button type="button" className="h-11 w-full" disabled={profile.already_interested}>
+                    <Button type="button" className="h-11 w-full" disabled={profile.already_interested || interest.processing} onClick={markInterest}>
                         {profile.already_interested ? 'Ya te interesa' : 'Me interesa'}
                     </Button>
                 </div>

@@ -8,6 +8,7 @@ use App\Enums\Occupation;
 use App\Enums\ProfileType;
 use App\Enums\Schedule;
 use Database\Factories\RoomieProfileFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -147,6 +148,18 @@ class RoomieProfile extends Model
         return Str::before(trim($this->user->name), ' ');
     }
 
+    /**
+     * Initials of the first and last word of the name. Only the initials leave the server.
+     */
+    public function initials(): string
+    {
+        $words = preg_split('/\s+/', trim($this->user->name)) ?: [];
+        $first = $words[0] ?? '';
+        $last = count($words) > 1 ? $words[count($words) - 1] : '';
+
+        return Str::upper(Str::substr($first, 0, 1).Str::substr($last, 0, 1));
+    }
+
     public function hasRoom(): bool
     {
         return $this->type === ProfileType::OfferingRoom;
@@ -159,6 +172,18 @@ class RoomieProfile extends Model
     {
         return $this->sentInterests()->where('to_profile_id', $other->id)->exists()
             && $this->receivedInterests()->where('from_profile_id', $other->id)->exists();
+    }
+
+    /**
+     * Active profiles with mutual interest with the given profile.
+     *
+     * @param  Builder<RoomieProfile>  $query
+     */
+    public function scopeMutualMatchesOf(Builder $query, RoomieProfile $profile): void
+    {
+        $query->where('is_active', true)
+            ->whereIn('id', Interest::query()->select('to_profile_id')->where('from_profile_id', $profile->id))
+            ->whereIn('id', Interest::query()->select('from_profile_id')->where('to_profile_id', $profile->id));
     }
 
     public function whatsappUrl(string $message): string

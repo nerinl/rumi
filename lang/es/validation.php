@@ -77,6 +77,8 @@ return [
         'room_furnished' => 'está amueblado',
         'room_private_bathroom' => 'tiene baño propio',
         'room_description' => 'descripción del cuarto',
+        'reason' => 'motivo',
+        'details' => 'detalles',
         'name' => 'nombre',
         'email' => 'correo',
         'password' => 'contraseña',

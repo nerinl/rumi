@@ -54,6 +54,20 @@ test('mariana starts with exactly one match, lucía', function () {
     expect($matches->modelKeys())->toBe([demoProfile('lucia@depamatch.test')->id]);
 });
 
+test('after mariana marks interest in andrea she has two matches', function () {
+    $this->seed();
+    $mariana = demoProfile('mariana@depamatch.test');
+    $andrea = demoProfile('andrea@depamatch.test');
+
+    $this->actingAs($mariana->user)
+        ->post("/perfiles/{$andrea->id}/interes")
+        ->assertRedirect('/matches')
+        ->assertSessionHas('new_match_id', $andrea->id);
+
+    expect(RoomieProfile::query()->mutualMatchesOf($mariana)->pluck('id')->sort()->values()->all())
+        ->toBe(collect([$andrea->id, demoProfile('lucia@depamatch.test')->id])->sort()->values()->all());
+});
+
 test('the seeders create the 14 demo profiles and 40 generated ones', function () {
     $this->seed();
 

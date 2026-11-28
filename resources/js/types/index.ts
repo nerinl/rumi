@@ -21,10 +21,15 @@ export interface NavItem {
     isActive?: boolean;
 }
 
+export interface Flash {
+    success: string | null;
+    new_match_id: number | null; // id del perfil con el que se hizo match (MatchItem.id)
+}
+
 export interface SharedData {
     name: string;
-    quote: { message: string; author: string };
     auth: Auth;
+    flash: Flash;
     [key: string]: unknown;
 }
 

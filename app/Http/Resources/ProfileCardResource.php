@@ -8,7 +8,6 @@ use App\Services\Compatibility\CompatibilityResult;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Str;
 
 /**
  * Explore card of another profile. Fields are listed one by one on purpose:
@@ -33,7 +32,7 @@ class ProfileCardResource extends JsonResource
         return [
             'id' => $profile->id,
             'first_name' => $profile->firstName(),
-            'initials' => $this->initials($profile->user->name),
+            'initials' => $profile->initials(),
             'age' => $profile->age,
             'type' => ['value' => $profile->type->value, 'label' => $profile->type->label()],
             'occupation' => $profile->occupation_detail ?: $profile->occupation->label(),
@@ -63,18 +62,6 @@ class ProfileCardResource extends JsonResource
         $format = $date->year === now()->year ? 'j \d\e F' : 'j \d\e F \d\e Y';
 
         return $date->copy()->locale('es')->translatedFormat($format);
-    }
-
-    /**
-     * Initials of the first and last word of the name. Only the initials leave the server.
-     */
-    private function initials(string $name): string
-    {
-        $words = preg_split('/\s+/', trim($name)) ?: [];
-        $first = $words[0] ?? '';
-        $last = count($words) > 1 ? $words[count($words) - 1] : '';
-
-        return Str::upper(Str::substr($first, 0, 1).Str::substr($last, 0, 1));
     }
 
     /**

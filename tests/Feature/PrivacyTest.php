@@ -6,8 +6,6 @@ use App\Models\User;
 /**
  * Inertia props travel inside the HTML of the page. These tests read that HTML,
  * the same thing anyone sees with "view source".
- *
- * TODO(post-hackaton): la fase 6 agrega que /matches solo muestra el teléfono en matches mutuos.
  */
 function privacyProfile(string $email): RoomieProfile
 {
@@ -49,4 +47,28 @@ test('the detail of andrea does not contain her phone or her email', function ()
         ->assertSee('Andrea')
         ->assertDontSee($andrea->phone)
         ->assertDontSee($andrea->user->email);
+});
+
+test('matches contains the phone of lucía and not the one of andrea before the match', function () {
+    $mariana = privacyProfile('mariana@depamatch.test');
+    $lucia = privacyProfile('lucia@depamatch.test');
+    $andrea = privacyProfile('andrea@depamatch.test');
+
+    $this->actingAs($mariana->user)
+        ->get('/matches')
+        ->assertOk()
+        ->assertSee($lucia->phone)
+        ->assertDontSee($andrea->phone);
+});
+
+test('the shared user carries no relations nor data of other users', function () {
+    $mariana = privacyProfile('mariana@depamatch.test');
+
+    $this->actingAs($mariana->user)
+        ->get('/matches')
+        ->assertDontSee($mariana->phone)
+        ->assertInertia(fn ($page) => $page
+            ->where('auth.user.id', $mariana->user->id)
+            ->missing('auth.user.roomie_profile')
+            ->missing('auth.user.password'));
 });
