@@ -10,6 +10,9 @@ Lee el documento relevante antes de cualquier tarea que toque ese tema:
 `docs/05-PANTALLAS-UI.md`: pantallas, textos y sistema visual.
 `docs/06-DATOS-SEMILLA.md`: seeders y escenario de demo.
 `docs/07-PLAN-Y-PROMPTS.md`: fases de trabajo.
+`docs/08-PITCH.md`: guion del pitch y plan B de la demo.
+`docs/09-DECISIONES.md`: decisiones tomadas después de revisar los documentos. Léelo siempre antes de cualquier fase.
+Si `docs/09-DECISIONES.md` contradice a otro documento, manda `09-DECISIONES.md`.
 Si algo en el código contradice estos documentos, los documentos mandan, salvo que el usuario diga lo contrario en el chat.
 Stack
 Laravel con el starter kit oficial de React (Inertia, React, TypeScript, Tailwind, shadcn/ui). Autenticación ya incluida por el starter kit.
