@@ -8,6 +8,8 @@ use App\Enums\Occupation;
 use App\Enums\ProfileType;
 use App\Enums\Schedule;
 use App\Http\Requests\StoreRoomieProfileRequest;
+use App\Http\Requests\UpdateRoomieProfileRequest;
+use App\Http\Resources\RoomieProfileFormResource;
 use App\Models\Neighborhood;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -20,8 +22,7 @@ class RoomieProfileController extends Controller
     public function create(Request $request): Response|RedirectResponse
     {
         if ($request->user()->roomieProfile()->exists()) {
-            // TODO(post-hackaton): redirigir a roomie-profile.edit cuando /mi-perfil exista (fase 7).
-            return to_route('explore');
+            return to_route('roomie-profile.edit');
         }
 
         return Inertia::render('roomie-profile/create', [
@@ -44,6 +45,34 @@ class RoomieProfileController extends Controller
 
         return to_route('explore')
             ->with('success', 'Tu perfil está listo. Estas son las personas más compatibles contigo.');
+    }
+
+    public function edit(Request $request): Response
+    {
+        // Query instead of the relation property, so the profile is not attached
+        // to the user that HandleInertiaRequests shares with the page.
+        $profile = $request->user()->roomieProfile()->firstOrFail();
+
+        return Inertia::render('roomie-profile/edit', [
+            'profile' => (new RoomieProfileFormResource($profile))->resolve($request),
+            'options' => $this->formOptions(),
+        ]);
+    }
+
+    /**
+     * Fields that do not apply to the new type end up as null, and the preferred
+     * neighborhoods are emptied when the profile now offers a room.
+     */
+    public function update(UpdateRoomieProfileRequest $request): RedirectResponse
+    {
+        $profile = $request->user()->roomieProfile()->firstOrFail();
+
+        DB::transaction(function () use ($request, $profile): void {
+            $profile->update($request->profileAttributes());
+            $profile->preferredNeighborhoods()->sync($request->preferredNeighborhoodIds());
+        });
+
+        return to_route('roomie-profile.edit')->with('success', 'Cambios guardados.');
     }
 
     /**

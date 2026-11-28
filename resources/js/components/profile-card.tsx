@@ -1,5 +1,6 @@
 import CompatibilityBadge from '@/components/compatibility-badge';
 import InitialsAvatar from '@/components/initials-avatar';
+import { cn } from '@/lib/utils';
 import { type ProfileCard as ProfileCardData, type ProfileType } from '@/types/roomie';
 import { Link } from '@inertiajs/react';
 
@@ -36,13 +37,29 @@ export function situationText(profile: Pick<ProfileCardData, 'type' | 'neighborh
     return `${SITUATION[profile.type.value]} ${neighborhoodsText(profile.neighborhoods)}`;
 }
 
+export const profileCardClassName = 'bg-card text-card-foreground block rounded-2xl border p-4';
+
 export default function ProfileCard({ profile }: ProfileCardProps) {
     return (
         <Link
             href={`/perfiles/${profile.id}`}
             prefetch
-            className="bg-card text-card-foreground hover:border-foreground/30 focus-visible:ring-ring block rounded-2xl border p-4 transition-colors focus-visible:ring-2 focus-visible:outline-hidden"
+            className={cn(
+                profileCardClassName,
+                'hover:border-foreground/30 focus-visible:ring-ring transition-colors focus-visible:ring-2 focus-visible:outline-hidden',
+            )}
         >
+            <ProfileCardContent profile={profile} />
+        </Link>
+    );
+}
+
+/**
+ * The inside of a card, without the link. The home page shows it as a static example.
+ */
+export function ProfileCardContent({ profile }: ProfileCardProps) {
+    return (
+        <>
             <div className="flex items-start gap-3">
                 <InitialsAvatar initials={profile.initials} />
                 <div className="min-w-0 flex-1">
@@ -64,6 +81,6 @@ export default function ProfileCard({ profile }: ProfileCardProps) {
                     ))}
                 </ul>
             )}
-        </Link>
+        </>
     );
 }

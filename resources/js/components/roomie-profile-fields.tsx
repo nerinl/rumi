@@ -6,11 +6,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { cn } from '@/lib/utils';
 import { type RoomieProfileForm, type RoomieProfileFormOptions } from '@/types/roomie';
-import { type ReactNode } from 'react';
+import { type ComponentType, type ReactNode } from 'react';
 
 /**
- * Fields of the roomie profile, grouped by questionnaire step. The questionnaire
- * shows one group per step; the edit page (fase 7) can show all of them at once.
+ * Fields of the roomie profile, grouped in sections. The questionnaire shows one
+ * section per step; the edit page shows all of them at once.
  */
 
 export interface RoomieProfileFieldsProps {
@@ -22,7 +22,7 @@ export interface RoomieProfileFieldsProps {
 }
 
 /**
- * Fields of each step, used to jump to the first step with a server error.
+ * Fields of each section, used to jump to the first section with a server error.
  */
 export const STEP_FIELDS: (keyof RoomieProfileForm)[][] = [
     ['type'],
@@ -53,7 +53,7 @@ export const STEP_FIELDS: (keyof RoomieProfileForm)[][] = [
 ];
 
 /**
- * Index of the first step that contains an error, or null. "neighborhood_ids.3"
+ * Index of the first section that contains an error, or null. "neighborhood_ids.3"
  * counts as an error of "neighborhood_ids".
  */
 export function firstStepWithError(errors: Partial<Record<string, string>>): number | null {
@@ -546,3 +546,13 @@ export function LifestyleFields({ data, setData, errors, options, disabled }: Ro
         </div>
     );
 }
+
+/**
+ * The four sections, in the order of the questionnaire steps and of STEP_FIELDS.
+ */
+export const PROFILE_SECTIONS: { title: string; Fields: ComponentType<RoomieProfileFieldsProps> }[] = [
+    { title: '¿Qué buscas?', Fields: ProfileTypeFields },
+    { title: 'Sobre ti', Fields: AboutFields },
+    { title: 'Vivienda', Fields: HousingFields },
+    { title: 'Convivencia', Fields: LifestyleFields },
+];

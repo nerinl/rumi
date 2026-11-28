@@ -1,4 +1,4 @@
-import { AboutFields, firstStepWithError, HousingFields, LifestyleFields, ProfileTypeFields } from '@/components/roomie-profile-fields';
+import { firstStepWithError, PROFILE_SECTIONS } from '@/components/roomie-profile-fields';
 import StepIndicator from '@/components/step-indicator';
 import { Button } from '@/components/ui/button';
 import AppLayout from '@/layouts/app-layout';
@@ -11,9 +11,7 @@ interface CreateRoomieProfileProps {
     options: RoomieProfileFormOptions;
 }
 
-const STEP_TITLES = ['¿Qué buscas?', 'Sobre ti', 'Vivienda', 'Convivencia'];
-
-const LAST_STEP = STEP_TITLES.length - 1;
+const LAST_STEP = PROFILE_SECTIONS.length - 1;
 
 export default function CreateRoomieProfile({ options }: CreateRoomieProfileProps) {
     const [step, setStep] = useState(0);
@@ -76,22 +74,19 @@ export default function CreateRoomieProfile({ options }: CreateRoomieProfileProp
         });
     };
 
-    const fieldProps = { data, setData, errors, options, disabled: processing };
+    const { title, Fields } = PROFILE_SECTIONS[step];
 
     return (
         <AppLayout>
             <Head title="Crea tu perfil" />
 
             <div className="w-full max-w-[640px] space-y-8 px-4 py-6">
-                <StepIndicator current={step + 1} total={STEP_TITLES.length} />
+                <StepIndicator current={step + 1} total={PROFILE_SECTIONS.length} />
 
-                <h1 className="text-2xl font-semibold tracking-tight">{STEP_TITLES[step]}</h1>
+                <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
 
                 <form onSubmit={submit} className="space-y-8">
-                    {step === 0 && <ProfileTypeFields {...fieldProps} />}
-                    {step === 1 && <AboutFields {...fieldProps} />}
-                    {step === 2 && <HousingFields {...fieldProps} />}
-                    {step === 3 && <LifestyleFields {...fieldProps} />}
+                    <Fields data={data} setData={setData} errors={errors} options={options} disabled={processing} />
 
                     <div className="flex items-center justify-between gap-4">
                         {step > 0 ? (

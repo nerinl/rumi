@@ -25,11 +25,8 @@ Route::middleware(['auth'])->group(function () {
         Route::get('matches', function () {
             return Inertia::render('placeholder', ['title' => 'Matches']);
         })->name('matches.index');
-
-        // TODO(post-hackaton): reemplazar por RoomieProfileController@edit (fase 7).
-        Route::get('mi-perfil', function () {
-            return Inertia::render('placeholder', ['title' => 'Mi perfil']);
-        })->name('roomie-profile.edit');
+        Route::get('mi-perfil', [RoomieProfileController::class, 'edit'])->name('roomie-profile.edit');
+        Route::put('mi-perfil', [RoomieProfileController::class, 'update'])->name('roomie-profile.update');
     });
 });
 

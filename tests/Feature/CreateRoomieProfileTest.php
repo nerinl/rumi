@@ -6,36 +6,6 @@ use App\Models\RoomieProfile;
 use App\Models\User;
 use Inertia\Testing\AssertableInertia as Assert;
 
-/**
- * A valid questionnaire payload shared by every profile type.
- *
- * @param  array<string, mixed>  $overrides
- * @return array<string, mixed>
- */
-function roomieProfilePayload(array $overrides = []): array
-{
-    return [
-        'age' => 24,
-        'gender' => 'female',
-        'occupation' => 'student',
-        'occupation_detail' => 'Maestría en la UASLP',
-        'bio' => null,
-        'phone' => '444 123-4567',
-        'schedule' => 'day',
-        'cleanliness' => 4,
-        'parties' => 2,
-        'guests' => 2,
-        'works_from_home' => false,
-        'has_pets' => false,
-        'accepts_pets' => true,
-        'smokes' => false,
-        'accepts_smokers' => false,
-        'roommate_gender_preference' => 'female',
-        'move_in_date' => now()->addWeek()->toDateString(),
-        ...$overrides,
-    ];
-}
-
 test('a user without a profile is sent from explore to the questionnaire', function () {
     $this->actingAs(User::factory()->create())
         ->get('/explorar')
@@ -67,7 +37,7 @@ test('a user who already has a profile cannot open the questionnaire again', fun
 
     $this->actingAs($profile->user)
         ->get('/perfil/crear')
-        ->assertRedirect('/explorar');
+        ->assertRedirect('/mi-perfil');
 });
 
 test('a seeker profile keeps budget and neighborhoods and drops room fields', function () {
