@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\ExploreController;
+use App\Http\Controllers\ProfileViewController;
 use App\Http\Controllers\RoomieProfileController;
 use App\Http\Middleware\EnsureRoomieProfile;
 use Illuminate\Support\Facades\Route;
@@ -16,10 +18,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('perfil', [RoomieProfileController::class, 'store'])->name('roomie-profile.store');
 
     Route::middleware(EnsureRoomieProfile::class)->group(function () {
-        // TODO(post-hackaton): reemplazar por ExploreController@index (fase 5).
-        Route::get('explorar', function () {
-            return Inertia::render('explore/index');
-        })->name('explore');
+        Route::get('explorar', [ExploreController::class, 'index'])->name('explore');
+        Route::get('perfiles/{roomieProfile}', [ProfileViewController::class, 'show'])->name('profiles.show');
 
         // TODO(post-hackaton): reemplazar por MatchController@index (fase 6).
         Route::get('matches', function () {
