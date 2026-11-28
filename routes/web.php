@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\RoomieProfileController;
+use App\Http\Middleware\EnsureRoomieProfile;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -8,9 +10,27 @@ Route::get('/', function () {
 })->name('home');
 
 Route::middleware(['auth'])->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('dashboard');
-    })->name('dashboard');
+    Route::redirect('dashboard', '/explorar')->name('dashboard');
+
+    Route::get('perfil/crear', [RoomieProfileController::class, 'create'])->name('roomie-profile.create');
+    Route::post('perfil', [RoomieProfileController::class, 'store'])->name('roomie-profile.store');
+
+    Route::middleware(EnsureRoomieProfile::class)->group(function () {
+        // TODO(post-hackaton): reemplazar por ExploreController@index (fase 5).
+        Route::get('explorar', function () {
+            return Inertia::render('explore/index');
+        })->name('explore');
+
+        // TODO(post-hackaton): reemplazar por MatchController@index (fase 6).
+        Route::get('matches', function () {
+            return Inertia::render('placeholder', ['title' => 'Matches']);
+        })->name('matches.index');
+
+        // TODO(post-hackaton): reemplazar por RoomieProfileController@edit (fase 7).
+        Route::get('mi-perfil', function () {
+            return Inertia::render('placeholder', ['title' => 'Mi perfil']);
+        })->name('roomie-profile.edit');
+    });
 });
 
 require __DIR__.'/settings.php';

@@ -2,10 +2,12 @@
 
 namespace App\Enums;
 
+use App\Enums\Concerns\HasDescribedOptions;
 use App\Enums\Concerns\HasOptions;
 
 enum Schedule: string
 {
+    use HasDescribedOptions;
     use HasOptions;
 
     case Day = 'day';
