@@ -7,12 +7,34 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Text and interface: Atkinson Hyperlegible. Titles and the percentage: Bricolage Grotesque. */
+    --font-sans: 'Atkinson Hyperlegible', system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
 
+    /* Type scale 14 / 16 / 20 / 26 / 34 px (docs/05-PANTALLAS-UI.md). */
+    --text-2xl: 1.625rem;
+    --text-2xl--line-height: 1.25;
+    --text-3xl: 2.125rem;
+    --text-3xl--line-height: 1.2;
+
+    /* Cards 16 px, inputs and buttons 10 px (rounded-md), chips rounded-full. */
+    --radius-xl: 1rem;
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
     --radius-sm: calc(var(--radius) - 4px);
+
+    /* No decorative shadows: cards, inputs and buttons are separated by the white surface and a 1 px border. */
+    --shadow-xs: 0 0 #0000;
+    --shadow-sm: 0 0 #0000;
+
+    /* San Luis Potosí palette, for the few places that need a token by name. */
+    --color-cantera-cal: #f5ece8;
+    --color-cantera-rosa: #d9a796;
+    --color-huasteca: #0a6f6d;
+    --color-xoconostle: #a8323f;
+    --color-tinta: #20263a;
+    --color-piedra: #5e5963;
+    --color-linea: #e2d3cd;
 
     --color-background: var(--background);
     --color-foreground: var(--foreground);
@@ -77,39 +99,45 @@
 }
 
 :root {
-    --background: hsl(0, 0%, 100%);
-    --foreground: hsl(0, 0%, 3.9%);
-    --card: hsl(0, 0%, 100%);
-    --card-foreground: hsl(0, 0%, 3.9%);
-    --popover: hsl(0, 0%, 100%);
-    --popover-foreground: hsl(0, 0%, 3.9%);
-    --primary: hsl(0, 0%, 9%);
-    --primary-foreground: hsl(0, 0%, 98%);
-    --secondary: hsl(0, 0%, 96.1%);
-    --secondary-foreground: hsl(0, 0%, 9%);
-    --muted: hsl(0, 0%, 96.1%);
-    --muted-foreground: hsl(0, 0%, 45.1%);
-    --accent: hsl(0, 0%, 96.1%);
-    --accent-foreground: hsl(0, 0%, 9%);
-    --destructive: hsl(0, 84.2%, 60.2%);
-    --destructive-foreground: hsl(0, 0%, 98%);
-    --border: hsl(0, 0%, 92.8%);
-    --input: hsl(0, 0%, 89.8%);
-    --ring: hsl(0, 0%, 3.9%);
-    --chart-1: hsl(12, 76%, 61%);
-    --chart-2: hsl(173, 58%, 39%);
-    --chart-3: hsl(197, 37%, 24%);
-    --chart-4: hsl(43, 74%, 66%);
-    --chart-5: hsl(27, 87%, 67%);
-    --radius: 0.5rem;
-    --sidebar-background: hsl(0, 0%, 98%);
-    --sidebar-foreground: hsl(240, 5.3%, 30%);
-    --sidebar-primary: hsl(0, 0%, 10%);
-    --sidebar-primary-foreground: hsl(0, 0%, 98%);
-    --sidebar-accent: hsl(0, 0%, 94%);
-    --sidebar-accent-foreground: hsl(0, 0%, 30%);
-    --sidebar-border: hsl(0, 0%, 91%);
-    --sidebar-ring: hsl(217.2, 91.2%, 59.8%);
+    /* cantera-cal background, white surfaces, tinta text. */
+    --background: #f5ece8;
+    --foreground: #20263a;
+    --card: #ffffff;
+    --card-foreground: #20263a;
+    --popover: #ffffff;
+    --popover-foreground: #20263a;
+    /* huasteca: main button, percentage, matches. White on top is 6:1. */
+    --primary: #0a6f6d;
+    --primary-foreground: #ffffff;
+    /* Light cantera-rosa: match chips and secondary surfaces, always with tinta on top. */
+    --secondary: #f0dcd5;
+    --secondary-foreground: #20263a;
+    --muted: #ede1dc;
+    /* piedra: secondary text (5.8:1 on the background). */
+    --muted-foreground: #5e5963;
+    --accent: #efe3de;
+    --accent-foreground: #20263a;
+    /* xoconostle: differences, errors and report actions. */
+    --destructive: #a8323f;
+    --destructive-foreground: #ffffff;
+    /* linea for borders; inputs get a darker edge so they stay visible on white (3:1). */
+    --border: #e2d3cd;
+    --input: #a08f89;
+    --ring: #0a6f6d;
+    --chart-1: #0a6f6d;
+    --chart-2: #d9a796;
+    --chart-3: #a8323f;
+    --chart-4: #5e5963;
+    --chart-5: #20263a;
+    --radius: 12px;
+    --sidebar-background: #ffffff;
+    --sidebar-foreground: #20263a;
+    --sidebar-primary: #0a6f6d;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #efe3de;
+    --sidebar-accent-foreground: #20263a;
+    --sidebar-border: #e2d3cd;
+    --sidebar-ring: #0a6f6d;
 }
 
 .dark {
@@ -153,7 +181,14 @@
     }
 
     body {
-        @apply bg-background text-foreground;
+        @apply bg-background text-foreground leading-normal;
+    }
+
+    h1,
+    h2,
+    h3 {
+        font-family: var(--font-display);
+        font-weight: 600;
     }
 }
 

@@ -47,7 +47,7 @@ export default function CriterionRow({ scale, otherName }: CriterionRowProps) {
                                         isViewer && isOther && 'bg-primary border-foreground ring-primary ring-2 ring-offset-2',
                                         isViewer && !isOther && 'bg-primary border-primary',
                                         !isViewer && isOther && 'bg-foreground border-foreground',
-                                        !isViewer && !isOther && 'bg-background border-border',
+                                        !isViewer && !isOther && 'bg-card border-input',
                                     )}
                                 />
                             </div>

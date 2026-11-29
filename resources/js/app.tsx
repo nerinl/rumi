@@ -4,7 +4,6 @@ import { createInertiaApp } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 import { route as routeFn } from 'ziggy-js';
-import { initializeTheme } from './hooks/use-appearance';
 
 declare global {
     const route: typeof routeFn;
@@ -21,9 +20,10 @@ createInertiaApp({
         root.render(<App {...props} />);
     },
     progress: {
-        color: '#4B5563',
+        color: '#0A6F6D',
     },
 });
 
-// This will set light / dark mode on load...
-initializeTheme();
+// TODO(post-hackaton): modo oscuro. Mientras, la app usa solo el tema claro: no se llama a initializeTheme()
+// y el selector de apariencia está oculto (layouts/settings/layout.tsx y routes/settings.php).
+document.documentElement.classList.remove('dark');

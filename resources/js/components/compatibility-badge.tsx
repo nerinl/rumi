@@ -8,14 +8,15 @@ interface CompatibilityBadgeProps {
 }
 
 /**
- * The percentage and its label. "md" goes on the cards, "lg" in the detail block.
+ * The percentage and its label. "md" goes on white cards, in huasteca. "lg" goes on
+ * the cantera-rosa block of the detail, in tinta: huasteca on cantera-rosa is only 2.8:1.
  */
 export default function CompatibilityBadge({ score, label, size = 'md', className }: CompatibilityBadgeProps) {
     const large = size === 'lg';
 
     return (
         <div className={cn('flex flex-col', large ? 'items-start' : 'items-end text-right', className)}>
-            <p className="text-primary leading-none font-bold tracking-tight">
+            <p className={cn('font-display leading-none font-bold tracking-tight', large ? 'text-tinta' : 'text-primary')}>
                 <span className={large ? 'text-[56px]' : 'text-3xl'}>{score}</span>
                 <span className={large ? 'text-2xl' : 'text-base'}>%</span>
             </p>

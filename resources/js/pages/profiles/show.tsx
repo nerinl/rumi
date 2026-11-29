@@ -14,7 +14,9 @@ interface ProfileShowProps {
     report_reasons: Option[];
 }
 
-// TODO(post-hackaton): fase 7 mapea primary a huasteca y destructive a xoconostle.
+/**
+ * primary is huasteca, muted-foreground is piedra and destructive is xoconostle (resources/css/app.css).
+ */
 const KIND_STYLES: Record<CriterionKind, { text: string; bar: string; label: string }> = {
     strength: { text: 'text-primary', bar: 'bg-primary', label: 'Coinciden' },
     neutral: { text: 'text-muted-foreground', bar: 'bg-muted-foreground', label: 'Parecido' },
@@ -76,7 +78,7 @@ export default function ProfileShow({ profile, report_reasons }: ProfileShowProp
                     </div>
                 </header>
 
-                <section aria-label="Compatibilidad" className="bg-secondary text-secondary-foreground space-y-4 rounded-2xl p-5">
+                <section aria-label="Compatibilidad" className="bg-cantera-rosa text-tinta space-y-4 rounded-2xl p-5">
                     <CompatibilityBadge score={profile.score} label={profile.score_label} size="lg" />
                     <p className="leading-relaxed">{profile.explanation}</p>
                 </section>

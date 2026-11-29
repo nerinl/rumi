@@ -1,3 +1,4 @@
+import AppLogo from '@/components/app-logo';
 import { ProfileCardContent, profileCardClassName } from '@/components/profile-card';
 import { Button } from '@/components/ui/button';
 import { type SharedData } from '@/types';
@@ -37,7 +38,9 @@ export default function Welcome() {
             <div className="bg-background text-foreground min-h-screen">
                 <div className="mx-auto w-full max-w-5xl px-4 py-6 lg:px-8">
                     <header className="flex min-h-11 items-center justify-between gap-4">
-                        <span className="text-lg font-semibold tracking-tight">DepaMatch</span>
+                        <span className="flex items-center">
+                            <AppLogo />
+                        </span>
                         {!auth.user && (
                             <Link href={route('login')} className="flex min-h-11 items-center text-sm font-medium underline-offset-4 hover:underline">
                                 Ya tengo cuenta
@@ -47,7 +50,7 @@ export default function Welcome() {
 
                     <main className="mt-10 grid gap-12 lg:mt-20 lg:grid-cols-2 lg:items-center lg:gap-16">
                         <section className="max-w-[640px] space-y-6">
-                            <h1 className="text-[34px] leading-tight font-semibold tracking-tight">Encuentra con quién vivir en San Luis.</h1>
+                            <h1 className="text-3xl font-semibold tracking-tight">Encuentra con quién vivir en San Luis.</h1>
                             <p className="text-muted-foreground text-lg">
                                 Antes de escribirse, ves qué tan compatibles son: horarios, orden, visitas y presupuesto. También si trabajas por
                                 turnos.
@@ -82,7 +85,7 @@ export default function Welcome() {
                     </main>
 
                     <section aria-labelledby="como-funciona" className="mt-16 max-w-[640px] space-y-6 lg:mt-24">
-                        <h2 id="como-funciona" className="text-[26px] font-semibold tracking-tight">
+                        <h2 id="como-funciona" className="text-2xl font-semibold tracking-tight">
                             Cómo funciona
                         </h2>
                         <ol className="space-y-4">

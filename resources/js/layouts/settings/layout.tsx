@@ -16,11 +16,7 @@ const sidebarNavItems: NavItem[] = [
         url: '/settings/password',
         icon: null,
     },
-    {
-        title: 'Appearance',
-        url: '/settings/appearance',
-        icon: null,
-    },
+    // TODO(post-hackaton): modo oscuro. Volver a mostrar "Appearance" cuando exista.
 ];
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
