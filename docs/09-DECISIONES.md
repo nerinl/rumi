@@ -129,3 +129,7 @@ Los datos que faltan de Sofía, Paola y Luis se inventan con estas restricciones
 
 - `tests/Pest.php` extiende `TestCase` también en `Unit`, **sin** `RefreshDatabase`, para que `RoomieProfile::make()` con casts funcione en las pruebas unitarias.
 - Cuando el destino después de autenticarse cambie a `/explorar`, se actualizan las pruebas del starter kit que esperan `dashboard` (`AuthenticationTest`, `RegistrationTest`, `EmailVerificationTest`, `DashboardTest`) para que esperen el nuevo comportamiento. No se borran.
+
+## 14. Nombre del producto
+
+En la interfaz el producto se llama **Rumi**, no DepaMatch: logo, título de la pestaña (`APP_NAME=Rumi`) y mensaje prellenado de WhatsApp ("hicimos match en Rumi"). Donde los demás documentos digan "DepaMatch" en un texto visible, se usa "Rumi". Los identificadores internos (carpeta, `config/depamatch.php`, correos `@depamatch.test` de los datos semilla) se quedan igual.

@@ -1,7 +1,7 @@
 import { SVGAttributes } from 'react';
 
 /**
- * DepaMatch mark: a house with a door. Takes the color from fill-current.
+ * Rumi mark: a house with a door. Takes the color from fill-current.
  */
 export default function AppLogoIcon(props: SVGAttributes<SVGElement>) {
     return (

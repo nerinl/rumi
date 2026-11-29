@@ -46,7 +46,7 @@ class MatchResource extends JsonResource
      */
     private function message(RoomieProfile $profile): string
     {
-        $greeting = "Hola {$profile->firstName()}, hicimos match en DepaMatch ({$this->result->score}% de compatibilidad).";
+        $greeting = "Hola {$profile->firstName()}, hicimos match en Rumi ({$this->result->score}% de compatibilidad).";
 
         return match (true) {
             $profile->hasRoom() => "{$greeting} ¿Te late platicar sobre el cuarto en {$profile->roomNeighborhood?->name}?",

@@ -18,7 +18,7 @@ test('the prefilled message mentions the room of the other person when they have
     $mariana = matchesProfile('mariana@depamatch.test');
     $lucia = matchesProfile('lucia@depamatch.test');
     $score = app(CompatibilityService::class)->evaluate($mariana, $lucia)->score;
-    $message = "Hola Lucía, hicimos match en DepaMatch ({$score}% de compatibilidad). ¿Te late platicar sobre el cuarto en {$lucia->roomNeighborhood->name}?";
+    $message = "Hola Lucía, hicimos match en Rumi ({$score}% de compatibilidad). ¿Te late platicar sobre el cuarto en {$lucia->roomNeighborhood->name}?";
 
     $this->actingAs($mariana->user)
         ->get('/matches')
