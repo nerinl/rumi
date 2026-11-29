@@ -1,4 +1,4 @@
-# DepaMatch
+# Rumi
 
 Plataforma para encontrar roomie en San Luis Potosí con base en compatibilidad real: horarios (incluidos turnos de planta), orden, visitas, presupuesto y zona. Proyecto para el hackatón RBR San Luis Potosí (12 horas, desarrollador individual).
 
