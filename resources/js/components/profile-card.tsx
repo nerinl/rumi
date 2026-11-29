@@ -62,7 +62,7 @@ export function ProfileCardContent({ profile }: ProfileCardProps) {
         <>
             <div className="flex items-start gap-3">
                 <InitialsAvatar initials={profile.initials} />
-                <div className="min-w-0 flex-1">
+                <div className="min-w-0 flex-1 break-words">
                     <h2 className="text-lg leading-tight font-semibold">
                         {profile.first_name}, {profile.age}
                     </h2>

@@ -50,9 +50,9 @@ export default function ReportProfileDialog({ profileId, name, reasons }: Report
                     Reportar perfil
                 </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-[calc(100%-2rem)] rounded-2xl sm:max-w-lg">
+            <DialogContent className="max-h-[calc(100dvh-2rem)] max-w-[calc(100%-2rem)] overflow-y-auto rounded-2xl sm:max-w-lg">
                 <form onSubmit={submit} className="grid gap-6">
-                    <DialogHeader className="text-left">
+                    <DialogHeader className="pr-10 text-left">
                         <DialogTitle className="text-xl">Reportar a {name}</DialogTitle>
                         <DialogDescription>Ya no verás este perfil después de enviar el reporte.</DialogDescription>
                     </DialogHeader>

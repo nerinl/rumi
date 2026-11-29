@@ -72,8 +72,8 @@ export default function Matches({ matches }: MatchesProps) {
 
             <Dialog open={newMatch !== null} onOpenChange={(open) => !open && setNewMatchId(null)}>
                 {newMatch && (
-                    <DialogContent className="match-dialog max-w-[calc(100%-2rem)] rounded-2xl sm:max-w-lg">
-                        <DialogHeader className="text-left">
+                    <DialogContent className="match-dialog max-h-[calc(100dvh-2rem)] max-w-[calc(100%-2rem)] overflow-y-auto rounded-2xl sm:max-w-lg">
+                        <DialogHeader className="pr-10 text-left">
                             <DialogTitle className="text-2xl leading-tight">Hicieron match con {newMatch.first_name}</DialogTitle>
                             <DialogDescription className="text-base">
                                 Los dos marcaron que les interesa vivir juntos. Ya pueden escribirse.

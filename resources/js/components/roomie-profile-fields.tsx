@@ -121,9 +121,10 @@ function CheckboxField({
     disabled?: boolean;
 }) {
     return (
-        <div className="flex min-h-11 items-center gap-3">
+        <div className="flex items-center gap-3">
             <Checkbox id={id} checked={checked} onCheckedChange={(value) => onCheckedChange(value === true)} disabled={disabled} />
-            <Label htmlFor={id} className="leading-snug font-normal">
+            {/* The label fills the row, so the whole row is a 44 px tap area. */}
+            <Label htmlFor={id} className="flex min-h-11 flex-1 items-center py-2 leading-snug font-normal">
                 {label}
             </Label>
         </div>
@@ -171,7 +172,7 @@ export function AboutFields({ data, setData, errors, options, disabled }: Roomie
                     value={data.age}
                     onChange={(e) => setData('age', e.target.value)}
                     disabled={disabled}
-                    className="max-w-32"
+                    className="h-11 max-w-32"
                 />
                 <InputError message={errors.age} />
             </Field>
@@ -201,7 +202,7 @@ export function AboutFields({ data, setData, errors, options, disabled }: Roomie
                     </SelectTrigger>
                     <SelectContent>
                         {options.occupations.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
+                            <SelectItem key={option.value} value={option.value} className="min-h-11">
                                 {option.label}
                             </SelectItem>
                         ))}
@@ -356,7 +357,7 @@ function RoomFields({ data, setData, errors, options, disabled }: RoomieProfileF
                     </SelectTrigger>
                     <SelectContent>
                         {options.neighborhoods.map((neighborhood) => (
-                            <SelectItem key={neighborhood.id} value={String(neighborhood.id)}>
+                            <SelectItem key={neighborhood.id} value={String(neighborhood.id)} className="min-h-11">
                                 {neighborhood.name}
                             </SelectItem>
                         ))}

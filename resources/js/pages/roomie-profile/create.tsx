@@ -5,7 +5,7 @@ import AppLayout from '@/layouts/app-layout';
 import { type RoomieProfileForm, type RoomieProfileFormOptions } from '@/types/roomie';
 import { Head, useForm } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
-import { type FormEventHandler, useState } from 'react';
+import { type FormEventHandler, useEffect, useRef, useState } from 'react';
 
 interface CreateRoomieProfileProps {
     options: RoomieProfileFormOptions;
@@ -15,6 +15,22 @@ const LAST_STEP = PROFILE_SECTIONS.length - 1;
 
 export default function CreateRoomieProfile({ options }: CreateRoomieProfileProps) {
     const [step, setStep] = useState(0);
+    const headingRef = useRef<HTMLHeadingElement>(null);
+    const isFirstRender = useRef(true);
+
+    /**
+     * Moves the focus to the title of the new step, so keyboard and screen reader
+     * users start reading it from the top instead of staying on "Siguiente".
+     */
+    useEffect(() => {
+        if (isFirstRender.current) {
+            isFirstRender.current = false;
+
+            return;
+        }
+
+        headingRef.current?.focus();
+    }, [step]);
 
     const { data, setData, post, processing, errors } = useForm<RoomieProfileForm>({
         type: '',
@@ -83,7 +99,9 @@ export default function CreateRoomieProfile({ options }: CreateRoomieProfileProp
             <div className="w-full max-w-[640px] space-y-8 px-4 py-6">
                 <StepIndicator current={step + 1} total={PROFILE_SECTIONS.length} />
 
-                <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+                <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-semibold tracking-tight focus:outline-hidden">
+                    {title}
+                </h1>
 
                 <form onSubmit={submit} className="space-y-8">
                     <Fields data={data} setData={setData} errors={errors} options={options} disabled={processing} />
